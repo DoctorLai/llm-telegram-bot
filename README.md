@@ -19,11 +19,10 @@
 [![Forks](https://img.shields.io/github/forks/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/issues)
 [![Node.js for development](https://img.shields.io/badge/node%20%28dev%29-%3E%3D22-339933)](https://nodejs.org/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
 A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-11-11.**
 
-[Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development)
+[Tutorial](https://doctorlai.github.io/llm-telegram-bot/) · [Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development) · [Ask DeepWiki](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
 The existing public bot is [@justyy_llm_bot](https://t.me/justyy_llm_bot); its availability, deployed version, and privacy practices are controlled by its operator.
 
@@ -132,7 +131,7 @@ npm run build       # source ZIP + SHA-256 checksum + Docker image
 npm run build:zip   # source ZIP + checksum only; no Docker required
 ```
 
-Outputs are `dist/llm-telegram-bot-2026-11-11.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes only the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
+Outputs are `dist/llm-telegram-bot-2026-11-11.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
 
 The archive includes runtime code, all translations, configuration templates, docs, and development tools/tests. Files are allowlisted; `.env`, Git metadata, virtual environments, caches, and coverage output are excluded. The build rejects symlinks and literal credentials in `config.yaml`. Review source files before distributing them: this is not a general-purpose secret scanner.
 
@@ -152,9 +151,9 @@ docker run --rm --name llm-telegram-bot \
   llm-telegram-bot
 ```
 
-The image uses Python 3.11 and an unprivileged user. Only runtime files are copied into it; `.env`, tests, Git metadata, and coverage reports are excluded. Keep credentials in the runtime environment, not literal YAML values or the image. Add `-d --restart unless-stopped` and omit `--rm` for a persistent deployment.
+The image uses the Python version set in the [Dockerfile](Dockerfile) and an unprivileged user. Only runtime files are copied into it; `.env`, tests, Git metadata, and coverage reports are excluded. Keep credentials in the runtime environment, not literal YAML values or the image. Add `-d --restart unless-stopped` and omit `--rm` for a persistent deployment.
 
-There is no browser UI, dark-mode CSS, browser storage, or GitHub Pages deployment.
+The bot has no browser UI, dark-mode CSS, or browser storage. GitHub Pages hosts only the [tutorial](https://doctorlai.github.io/llm-telegram-bot/).
 
 ## Development
 
@@ -179,6 +178,7 @@ On Windows, create the environment with `py -3 -m venv .venv` and install with `
 | `npm run coverage` | Tests, HTML/XML/JSON reports, and minimum 80% for each metric |
 | `npm run build` | Build the source ZIP/checksum and runnable Docker image |
 | `npm run build:zip` | Build only the source ZIP/checksum |
+| `npm run build:site` | Build only the tutorial site, in `dist/site/` |
 | `npm run build:docker` | Build only the Docker image |
 | `npm run check` | Formatting, lint, types, tests, coverage, ZIP, and Docker build |
 | `npm run ci` | Alias for the full check; distinct from the `npm ci` install command |

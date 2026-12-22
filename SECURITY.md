@@ -21,4 +21,4 @@ Include the affected commit or date-based version, prerequisites, impact, and re
 - Do not enable HTTP debug logging in production without checking for token and message exposure.
 - Treat model output as untrusted text. The application does not execute it or render it as Telegram HTML/Markdown.
 
-The container runs as an unprivileged user. PR tests and builds use read-only repository permissions. Only the main-branch Badges job requests write access, and it pushes to `badges`, not `main`. These measures do not replace review of changes before merging.
+The container runs as an unprivileged user. PR tests and builds use read-only repository permissions. Only two main-branch jobs request write access: Badges pushes to `badges`, not `main`, and the tutorial job deploys to GitHub Pages without checking out code. These measures do not replace review of changes before merging.

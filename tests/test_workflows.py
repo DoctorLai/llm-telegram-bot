@@ -22,6 +22,7 @@ def test_workflow_permission_boundaries_and_action_pins():
     ci = load_workflow("ci.yml")
     assert ci["permissions"] == {"contents": "read"}
     assert "pull_request_target" not in ci["on"]
+    assert ci["jobs"]["pages"]["if"] == "github.ref == 'refs/heads/main'"
     badges = load_workflow("badges.yml")
     assert "pull_request" not in badges["on"]
     assert badges["jobs"]["update"]["if"] == "github.ref == 'refs/heads/main'"

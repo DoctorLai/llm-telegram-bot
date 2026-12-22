@@ -2,6 +2,17 @@
 
 Application versions use UTC dates (`YYYY-MM-DD`). There is no npm or PyPI release process; the npm manifest provides development shortcuts only.
 
+## Unreleased
+
+### Added
+
+- A [tutorial](https://doctorlai.github.io/llm-telegram-bot/), deployed to GitHub Pages by CI, with search metadata and a sitemap. It loads Google Analytics and Google AdSense; [PRIVACY.md](PRIVACY.md) covers their cookies and how to opt out.
+
+### Fixed
+
+- The README links to DeepWiki as text because the badge image no longer loads.
+- The README refers to the Dockerfile for the image's Python version, which is no longer 3.11.
+
 ## 2026-11-11
 
 ### Added

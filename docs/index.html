@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telegram AI Bot tutorial: self-hosted, with Grok or OpenAI</title>
+    <meta
+      name="description"
+      content="Set up a self-hosted Telegram bot in Python that answers questions with Grok, OpenAI, or another OpenAI-compatible API, then run it in Docker."
+    />
+    <meta
+      name="keywords"
+      content="Telegram bot tutorial, Telegram AI bot, LLM Telegram bot, Grok, xAI, OpenAI API, ChatGPT, self-hosted chatbot, Python, Docker"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/llm-telegram-bot/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Telegram AI Bot tutorial: self-hosted, with Grok or OpenAI"
+    />
+    <meta
+      property="og:description"
+      content="Set up a self-hosted Telegram bot in Python that answers questions with Grok, OpenAI, or another OpenAI-compatible API, then run it in Docker."
+    />
+    <meta property="og:url" content="https://doctorlai.github.io/llm-telegram-bot/" />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 0.4rem 0.75rem 0.4rem 0;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Telegram AI Bot tutorial</h1>
+      <p>
+        Telegram AI Bot is a Python program that you run yourself. It collects questions sent to
+        your Telegram bot, passes each one to Grok, OpenAI, or another OpenAI-compatible API, and
+        posts the answer in the chat. It only makes outgoing connections, so it can run on a home
+        computer without a domain or an open port.
+      </p>
+      <p>
+        In this tutorial you create a bot in Telegram, connect it to Grok or OpenAI, ask it a
+        question, and then keep it running with Docker.
+      </p>
+      <p>
+        <a href="https://github.com/doctorlai/llm-telegram-bot">Source code</a>
+        ·
+        <a href="https://github.com/doctorlai/llm-telegram-bot#configuration">Configuration</a>
+        ·
+        <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/SUPPORT.md#common-problems"
+          >Troubleshooting</a
+        >
+      </p>
+    </header>
+    <main>
+      <h2>1. Create the bot in Telegram</h2>
+      <p>
+        Open a chat with <a href="https://t.me/BotFather">@BotFather</a> and send
+        <code>/newbot</code>. Enter a display name, then a username that ends in <code>bot</code>.
+        BotFather replies with a token, which the program uses to sign in as your bot. Anyone else
+        who has the token can do the same, so keep it private.
+      </p>
+
+      <h2>2. Get a provider API key</h2>
+      <p>
+        A provider is the service that runs the language model. The default is Grok. Create a key
+        for Grok in the <a href="https://console.x.ai/">xAI console</a>, or for OpenAI on the
+        <a href="https://platform.openai.com/api-keys">OpenAI platform</a>. Both charge for API
+        usage.
+      </p>
+
+      <h2>3. Install the program</h2>
+      <p>
+        You need Git and Python 3.11 or newer. In a Linux or macOS shell, download the code, install
+        its dependencies in a virtual environment, and create the <code>.env</code> file that will
+        hold your keys:
+      </p>
+      <pre tabindex="0"><code>git clone https://github.com/doctorlai/llm-telegram-bot.git
+cd llm-telegram-bot
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env</code></pre>
+      <p>
+        In Windows PowerShell, create the environment with <code>py -3 -m venv .venv</code>,
+        activate it with <code>.\.venv\Scripts\Activate.ps1</code>, and copy the file with
+        <code>Copy-Item .env.example .env</code>.
+      </p>
+
+      <h2>4. Add your token and key</h2>
+      <p>
+        Open <code>.env</code> in a text editor and fill in the Telegram token and your provider
+        key. Git ignores this file, so your keys stay out of commits.
+      </p>
+      <pre tabindex="0"><code>YOUR_TELEGRAM_BOT_API_TOKEN=your-telegram-token
+YOUR_GROK_API_KEY=your-grok-key
+YOUR_OPENAI_API_KEY=</code></pre>
+      <p>The other settings are in <code>config.yaml</code>. Check two of them:</p>
+      <ul>
+        <li>
+          <code>model</code>, under your provider, must be a model that your account can use. The
+          names in the file are examples.
+        </li>
+        <li>
+          <code>default_model</code> is the name of the provider to use by default. If you have an
+          OpenAI key and no Grok key, change it from <code>grok</code> to <code>openai</code>.
+        </li>
+      </ul>
+
+      <h2>5. Start the bot</h2>
+      <p>Check your settings first:</p>
+      <pre><code>python bot.py --check-config</code></pre>
+      <p>
+        This prints <code>Configuration is valid.</code> if nothing is missing. It does not contact
+        Telegram or the provider, so it cannot tell you whether a key works. Start the bot and leave
+        it running:
+      </p>
+      <pre><code>python bot.py</code></pre>
+
+      <h2>6. Ask a question</h2>
+      <p>In Telegram, open your bot, press <b>Start</b>, and send:</p>
+      <pre><code>/ask What is AI?</code></pre>
+      <p>
+        The bot replies with the provider's answer. It does not remember earlier messages, so
+        include any context that the answer needs. Each user can ask once every 10 seconds; change
+        <code>rate_limit</code> in <code>config.yaml</code> to adjust this.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Command</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/ask What is AI?</code></td>
+            <td>Asks the default provider</td>
+          </tr>
+          <tr>
+            <td><code>/ask openai What is AI?</code></td>
+            <td>Asks the provider named <code>openai</code></td>
+          </tr>
+          <tr>
+            <td><code>/providers</code></td>
+            <td>Lists the providers that have an API key, and their models</td>
+          </tr>
+          <tr>
+            <td><code>/ping</code></td>
+            <td>Checks that the bot is running</td>
+          </tr>
+          <tr>
+            <td><code>/help</code></td>
+            <td>Lists the commands</td>
+          </tr>
+          <tr>
+            <td><code>/version</code></td>
+            <td>Shows the version of the program</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The bot's own messages follow each user's Telegram language, with
+        <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/lang/README.md"
+          >25 translations</a
+        >
+        included.
+      </p>
+
+      <h2>7. Add another provider</h2>
+      <p>
+        To use another service with an OpenAI-compatible chat completions endpoint, add it below
+        <code>providers:</code> in <code>config.yaml</code>, with the same indentation as
+        <code>openai</code> and <code>grok</code>:
+      </p>
+      <pre tabindex="0"><code>    example:
+      api_url: https://api.example.com/v1/chat/completions
+      api_key: ${YOUR_EXAMPLE_API_KEY}
+      model: model-name
+      temperature: 0.7
+      max_tokens: 1500
+      role: "You are a helpful assistant."</code></pre>
+      <p>
+        Use the URL and model name from your service, and add its key to <code>.env</code> as
+        <code>YOUR_EXAMPLE_API_KEY</code>. The bot sends <code>role</code> with every question, so
+        you can use it to set the tone or language of the answers. Restart the bot, then send
+        <code>/ask example What is AI?</code>.
+      </p>
+
+      <h2>8. Keep it running with Docker</h2>
+      <p>
+        Press Ctrl+C to stop the bot, because two programs cannot use the same Telegram token at
+        once. In the same folder, build an image and start it in the background:
+      </p>
+      <pre tabindex="0"><code>docker build -t llm-telegram-bot .
+docker run -d --restart unless-stopped --name llm-telegram-bot \
+  --env-file .env \
+  --mount type=bind,source="$(pwd)/config.yaml",target=/app/config.yaml,readonly \
+  llm-telegram-bot</code></pre>
+      <p>
+        Docker now restarts the bot if it crashes. Run <code>docker logs llm-telegram-bot</code> to
+        see its log. After you edit <code>config.yaml</code>, run
+        <code>docker restart llm-telegram-bot</code>. After you edit <code>.env</code>, run
+        <code>docker rm -f llm-telegram-bot</code> and repeat the <code>docker run</code> command.
+      </p>
+
+      <h2>Before you share the bot</h2>
+      <p>
+        Anyone who finds your bot can send it questions at your expense. It has no user allowlist or
+        total spending limit, so set a budget with your provider first. Telegram and the provider
+        both receive the questions. Read the
+        <a
+          href="https://github.com/doctorlai/llm-telegram-bot/blob/main/SECURITY.md#operating-safely"
+          >security precautions</a
+        >
+        and
+        <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/PRIVACY.md"
+          >what data the bot sends</a
+        >.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both use cookies.
+        <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <p>
+        <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/SUPPORT.md">Get help</a>
+      </p>
+    </footer>
+  </body>
+</html>

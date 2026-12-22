@@ -37,6 +37,9 @@ ROOT_FILES = (
     "pyproject.toml",
     "requirements.txt",
     "requirements-dev.txt",
+    "docs/index.html",
+    "docs/site.json",
+    "docs/sitemap.xml",
     "lang/README.md",
     "scripts/run-python.cjs",
 )

@@ -54,7 +54,7 @@ Each metric must independently reach **80%**, using unrounded values:
 
 Zero-item function or branch metrics are treated as 100%; a report with no executable statements is rejected. The standard coverage.py combined gate is also 80%. Do not exclude code merely to reach the threshold.
 
-The [CI workflow](.github/workflows/ci.yml) runs with a read-only token. It enforces coverage in test jobs without uploading reports, posting PR comments, or publishing a coverage badge. Its build job uploads only the source ZIP and checksum.
+The [CI workflow](.github/workflows/ci.yml) runs tests and builds with a read-only token. It enforces coverage in test jobs without uploading reports, posting PR comments, or publishing a coverage badge. Its build job uploads only the source ZIP and checksum, plus the [tutorial site](#tutorial-site) on `main`.
 
 ### Maintainer setup
 
@@ -62,6 +62,7 @@ The [CI workflow](.github/workflows/ci.yml) runs with a read-only token. It enfo
 2. Allow the Badges job's `contents: write` permission and writes to the `badges` branch. Keep `main` protected.
 3. Run **Badges** from `main`, or wait for a push to `main`. The Python-percentage badge will appear after that run.
 4. Enable private vulnerability reporting in the repository's security settings if it is not already enabled.
+5. Set the GitHub Pages source to **GitHub Actions** in the repository's Pages settings.
 
 No personal access token or third-party coverage account is required. PR jobs receive no write token. Dependabot checks pinned Python dependencies, Docker, and SHA-pinned GitHub Actions weekly. There are no npm dependencies to update.
 
@@ -72,6 +73,12 @@ No personal access token or third-party coverage account is required. PR jobs re
 The build uses explicit root-file and directory-pattern allowlists in [scripts/build_release.py](scripts/build_release.py). When adding a runtime asset, include it in both the ZIP and [Dockerfile](Dockerfile), and test the packaged behavior. Release validation rejects symlinks and literal token/key values in [config.yaml](config.yaml); keep credentials in environment variables.
 
 ZIP entries use fixed timestamps and file permissions. Rebuilding unchanged source with the same toolchain produces identical ZIP bytes. A failed archive write leaves the previous ZIP intact. The bundle includes all documentation link targets and development files, but no installed dependencies.
+
+## Tutorial site
+
+[docs/index.html](docs/index.html) is the source of the [tutorial](https://doctorlai.github.io/llm-telegram-bot/). `npm run build:site` writes the site to `dist/site/`. CI deploys it to GitHub Pages when the tests and builds pass on `main`.
+
+[docs/site.json](docs/site.json) configures Google AdSense. Set `adsense.enabled` to `false` to remove ads, or change `adsense.client` to use another publisher ID.
 
 ## Translations
 
