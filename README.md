@@ -20,7 +20,7 @@
 [![Open issues](https://img.shields.io/github/issues/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/issues)
 [![Node.js for development](https://img.shields.io/badge/node%20%28dev%29-%3E%3D22-339933)](https://nodejs.org/)
 
-A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-11-11.**
+A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-12-22.**
 
 [Tutorial](https://doctorlai.github.io/llm-telegram-bot/) · [Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development) · [Ask DeepWiki](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
@@ -40,7 +40,7 @@ Questions are independent: no conversation history, retry buttons, or memory-cle
 
 ## Quick start
 
-You need Python **3.11 or newer**, a [BotFather](https://t.me/BotFather) token, and an API key for your chosen provider. Model names in the sample configuration are examples inherited from the earlier bot; select a model currently available to your provider account.
+You need Python **3.11 or newer**, a [BotFather](https://t.me/BotFather) token, and an API key for your chosen provider. Model names in the sample configuration are examples. Providers retire models, so select one currently available to your provider account.
 
 ```bash
 git clone https://github.com/doctorlai/llm-telegram-bot.git
@@ -106,9 +106,10 @@ An unset variable used as an entire value is treated as missing. Expansion happe
 | `model` | Model ID accepted by that provider |
 | `role` | System message sent with each question |
 | `temperature` | Number between `0` and `2`; provider-specific limits may be narrower |
-| `max_tokens` | Positive integer output-token limit |
+| `max_tokens` | Positive integer output-token limit; OpenAI also counts reasoning tokens toward it |
+| `reasoning_effort` | Optional, such as `none` or `low`. Set it for OpenAI's current models: the limit is then sent as `max_completion_tokens`, and `temperature` only with `none` |
 
-Provider names must be lowercase and contain no spaces. Both built-in providers use the same chat-completions request format. The OpenAI URL defaults to `https://api.openai.com/v1/chat/completions`; custom gateways must be configured explicitly. Changing this URL changes who receives your key and prompts.
+Provider names must be lowercase and contain no spaces. Both built-in providers use the chat-completions API. The OpenAI URL defaults to `https://api.openai.com/v1/chat/completions`; custom gateways must be configured explicitly. Changing this URL changes who receives your key and prompts.
 
 The HTTP timeout is an inactivity timeout per network operation, not a hard end-to-end deadline. Failed provider requests still use the cooldown to limit repeated paid requests. Expired cooldown entries are pruned on the next nonempty question.
 
@@ -131,14 +132,14 @@ npm run build       # source ZIP + SHA-256 checksum + Docker image
 npm run build:zip   # source ZIP + checksum only; no Docker required
 ```
 
-Outputs are `dist/llm-telegram-bot-2026-11-11.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
+Outputs are `dist/llm-telegram-bot-2026-12-22.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
 
 The archive includes runtime code, all translations, configuration templates, docs, and development tools/tests. Files are allowlisted; `.env`, Git metadata, virtual environments, caches, and coverage output are excluded. The build rejects symlinks and literal credentials in `config.yaml`. Review source files before distributing them: this is not a general-purpose secret scanner.
 
 Extract the ZIP into a new directory, then follow Quick start from the virtual-environment step instead of cloning. Python dependencies are not bundled. On Linux, verify the downloaded files with:
 
 ```bash
-sha256sum --check llm-telegram-bot-2026-11-11.zip.sha256
+sha256sum --check llm-telegram-bot-2026-12-22.zip.sha256
 ```
 
 ## Docker

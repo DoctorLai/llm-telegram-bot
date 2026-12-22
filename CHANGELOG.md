@@ -2,16 +2,20 @@
 
 Application versions use UTC dates (`YYYY-MM-DD`). There is no npm or PyPI release process; the npm manifest provides development shortcuts only.
 
-## Unreleased
+## 2026-12-22
 
 ### Added
 
 - A [tutorial](https://doctorlai.github.io/llm-telegram-bot/), deployed to GitHub Pages by CI, with search metadata and a sitemap. It loads Google Analytics and Google AdSense; [PRIVACY.md](PRIVACY.md) covers their cookies and how to opt out.
+- An optional `reasoning_effort` provider setting, which OpenAI's current models need. The bot then sends the token limit as `max_completion_tokens`, and `temperature` only when the effort is `none`. Requests are unchanged for providers without this setting.
+- Python 3.15, which the Docker image uses, in the CI matrix.
 
 ### Fixed
 
+- The sample configuration named retired models. It now uses `grok-4.3` and `gpt-6-luna`. If your own configuration names `grok-2-latest` or `gpt-3.5-turbo`, update it.
 - The README links to DeepWiki as text because the badge image no longer loads.
 - The README refers to the Dockerfile for the image's Python version, which is no longer 3.11.
+- Dependabot no longer proposes httpx versions that python-telegram-bot does not support.
 
 ## 2026-11-11
 

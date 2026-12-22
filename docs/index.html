@@ -124,7 +124,7 @@
       <h2>2. Get a provider API key</h2>
       <p>
         A provider is the service that runs the language model. The default is Grok. Create a key
-        for Grok in the <a href="https://console.x.ai/">xAI console</a>, or for OpenAI on the
+        for Grok at <a href="https://console.x.ai/">console.x.ai</a>, or for OpenAI on the
         <a href="https://platform.openai.com/api-keys">OpenAI platform</a>. Both charge for API
         usage.
       </p>
@@ -158,8 +158,10 @@ YOUR_OPENAI_API_KEY=</code></pre>
       <p>The other settings are in <code>config.yaml</code>. Check two of them:</p>
       <ul>
         <li>
-          <code>model</code>, under your provider, must be a model that your account can use. The
-          names in the file are examples.
+          <code>model</code>, under your provider, must be a model that your account can use.
+          Providers retire models, so check that it is still in the
+          <a href="https://docs.grok.com/developers/models">Grok</a> or
+          <a href="https://developers.openai.com/api/docs/models">OpenAI</a> model list.
         </li>
         <li>
           <code>default_model</code> is the name of the provider to use by default. If you have an
@@ -182,8 +184,8 @@ YOUR_OPENAI_API_KEY=</code></pre>
       <pre><code>/ask What is AI?</code></pre>
       <p>
         The bot replies with the provider's answer. It does not remember earlier messages, so
-        include any context that the answer needs. Each user can ask once every 10 seconds; change
-        <code>rate_limit</code> in <code>config.yaml</code> to adjust this.
+        include any context that the answer needs. Each user can ask once every 10 seconds. To
+        change this, edit <code>rate_limit</code> in <code>config.yaml</code> and restart the bot.
       </p>
       <table>
         <thead>
@@ -220,11 +222,11 @@ YOUR_OPENAI_API_KEY=</code></pre>
         </tbody>
       </table>
       <p>
-        The bot's own messages follow each user's Telegram language, with
+        The bot's own messages follow each user's Telegram language. It supports
         <a href="https://github.com/doctorlai/llm-telegram-bot/blob/main/lang/README.md"
-          >25 translations</a
+          >25 languages</a
         >
-        included.
+        and uses English for the rest.
       </p>
 
       <h2>7. Add another provider</h2>
