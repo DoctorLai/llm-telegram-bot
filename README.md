@@ -19,11 +19,10 @@
 [![Forks](https://img.shields.io/github/forks/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/issues)
 [![Node.js for development](https://img.shields.io/badge/node%20%28dev%29-%3E%3D22-339933)](https://nodejs.org/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
-A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-11-11.**
+A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-12-22.**
 
-[Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development)
+[Tutorial](https://doctorlai.github.io/llm-telegram-bot/) · [Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development) · [Ask DeepWiki](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
 The existing public bot is [@justyy_llm_bot](https://t.me/justyy_llm_bot); its availability, deployed version, and privacy practices are controlled by its operator.
 
@@ -41,7 +40,7 @@ Questions are independent: no conversation history, retry buttons, or memory-cle
 
 ## Quick start
 
-You need Python **3.11 or newer**, a [BotFather](https://t.me/BotFather) token, and an API key for your chosen provider. Model names in the sample configuration are examples inherited from the earlier bot; select a model currently available to your provider account.
+You need Python **3.11 or newer**, a [BotFather](https://t.me/BotFather) token, and an API key for your chosen provider. Model names in the sample configuration are examples. Providers retire models, so select one currently available to your provider account.
 
 ```bash
 git clone https://github.com/doctorlai/llm-telegram-bot.git
@@ -107,9 +106,10 @@ An unset variable used as an entire value is treated as missing. Expansion happe
 | `model` | Model ID accepted by that provider |
 | `role` | System message sent with each question |
 | `temperature` | Number between `0` and `2`; provider-specific limits may be narrower |
-| `max_tokens` | Positive integer output-token limit |
+| `max_tokens` | Positive integer output-token limit; OpenAI also counts reasoning tokens toward it |
+| `reasoning_effort` | Optional, such as `none` or `low`. Set it for OpenAI's current models: the limit is then sent as `max_completion_tokens`, and `temperature` only with `none` |
 
-Provider names must be lowercase and contain no spaces. Both built-in providers use the same chat-completions request format. The OpenAI URL defaults to `https://api.openai.com/v1/chat/completions`; custom gateways must be configured explicitly. Changing this URL changes who receives your key and prompts.
+Provider names must be lowercase and contain no spaces. Both built-in providers use the chat-completions API. The OpenAI URL defaults to `https://api.openai.com/v1/chat/completions`; custom gateways must be configured explicitly. Changing this URL changes who receives your key and prompts.
 
 The HTTP timeout is an inactivity timeout per network operation, not a hard end-to-end deadline. Failed provider requests still use the cooldown to limit repeated paid requests. Expired cooldown entries are pruned on the next nonempty question.
 
@@ -132,14 +132,14 @@ npm run build       # source ZIP + SHA-256 checksum + Docker image
 npm run build:zip   # source ZIP + checksum only; no Docker required
 ```
 
-Outputs are `dist/llm-telegram-bot-2026-11-11.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes only the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
+Outputs are `dist/llm-telegram-bot-2026-12-22.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
 
 The archive includes runtime code, all translations, configuration templates, docs, and development tools/tests. Files are allowlisted; `.env`, Git metadata, virtual environments, caches, and coverage output are excluded. The build rejects symlinks and literal credentials in `config.yaml`. Review source files before distributing them: this is not a general-purpose secret scanner.
 
 Extract the ZIP into a new directory, then follow Quick start from the virtual-environment step instead of cloning. Python dependencies are not bundled. On Linux, verify the downloaded files with:
 
 ```bash
-sha256sum --check llm-telegram-bot-2026-11-11.zip.sha256
+sha256sum --check llm-telegram-bot-2026-12-22.zip.sha256
 ```
 
 ## Docker
@@ -152,9 +152,9 @@ docker run --rm --name llm-telegram-bot \
   llm-telegram-bot
 ```
 
-The image uses Python 3.11 and an unprivileged user. Only runtime files are copied into it; `.env`, tests, Git metadata, and coverage reports are excluded. Keep credentials in the runtime environment, not literal YAML values or the image. Add `-d --restart unless-stopped` and omit `--rm` for a persistent deployment.
+The image uses the Python version set in the [Dockerfile](Dockerfile) and an unprivileged user. Only runtime files are copied into it; `.env`, tests, Git metadata, and coverage reports are excluded. Keep credentials in the runtime environment, not literal YAML values or the image. Add `-d --restart unless-stopped` and omit `--rm` for a persistent deployment.
 
-There is no browser UI, dark-mode CSS, browser storage, or GitHub Pages deployment.
+The bot has no browser UI, dark-mode CSS, or browser storage. GitHub Pages hosts only the [tutorial](https://doctorlai.github.io/llm-telegram-bot/).
 
 ## Development
 
@@ -179,6 +179,7 @@ On Windows, create the environment with `py -3 -m venv .venv` and install with `
 | `npm run coverage` | Tests, HTML/XML/JSON reports, and minimum 80% for each metric |
 | `npm run build` | Build the source ZIP/checksum and runnable Docker image |
 | `npm run build:zip` | Build only the source ZIP/checksum |
+| `npm run build:site` | Build only the tutorial site, in `dist/site/` |
 | `npm run build:docker` | Build only the Docker image |
 | `npm run check` | Formatting, lint, types, tests, coverage, ZIP, and Docker build |
 | `npm run ci` | Alias for the full check; distinct from the `npm ci` install command |
@@ -186,7 +187,7 @@ On Windows, create the environment with `py -3 -m venv .venv` and install with `
 | `npm run config:check` | Validate local bot configuration without network calls |
 | `npm start` | Run the bot |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for native Python commands, translation checks, and GitHub permissions. CI tests Python 3.11, 3.12, 3.13, and 3.14. Coverage remains a local/CI pass-fail gate: at least 80% for each measured metric. There are no coverage uploads, PR coverage comments, or README coverage badges.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for native Python commands, translation checks, and GitHub permissions. CI tests Python 3.11, 3.12, 3.13, 3.14, and 3.15. Coverage remains a local/CI pass-fail gate: at least 80% for each measured metric. There are no coverage uploads, PR coverage comments, or README coverage badges.
 
 The dynamic Python-percentage badge is generated from GitHub language byte counts and committed only to the `badges` branch. It becomes available after the first successful Badges workflow on `main`; no automated commit is made to protected `main`. The top-language badge describes source code, not human translations.
 

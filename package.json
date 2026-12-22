@@ -16,6 +16,7 @@
     "coverage": "node scripts/run-python.cjs -m scripts.coverage_report",
     "build": "npm run build:zip && npm run build:docker",
     "build:zip": "node scripts/run-python.cjs -m scripts.build_release",
+    "build:site": "node scripts/run-python.cjs -m scripts.build_site",
     "build:docker": "docker build --tag llm-telegram-bot:local .",
     "check:python": "npm run format:check && npm run lint && npm run coverage",
     "check": "npm run check:python && npm run build",

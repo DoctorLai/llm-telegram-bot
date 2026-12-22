@@ -1,6 +1,6 @@
 # Privacy and data flow
 
-This document describes the code in this repository. A self-hosted instance's operator controls its deployment, logging, endpoint configuration, and access. It is not a promise about the public bot or a third-party deployment.
+This document describes the code in this repository and its [tutorial site](#tutorial-site). A self-hosted instance's operator controls its deployment, logging, endpoint configuration, and access. It is not a promise about the public bot or a third-party deployment.
 
 ## What is sent
 
@@ -16,9 +16,18 @@ The request payload does not explicitly include the Telegram user ID, username, 
 - The application retains user IDs and timestamps in memory for cooldown enforcement. Expired entries are removed when the next nonempty question is processed; stopping the process also clears them.
 - Telegram updates and request/response data exist in process memory while handled. Framework internals may retain operational metadata.
 - Application logs record startup, configuration failure categories, and request failure categories, not full prompts, answers, or keys. HTTP client INFO/DEBUG logs are suppressed by the normal entry point. However, Telegram framework startup errors or uncaught tracebacks may include a rejected bot token in a request URL; redact tokens before sharing or retaining such logs.
-- The code does not add analytics, browser cookies, or localStorage.
+- The bot does not add analytics, browser cookies, or localStorage.
 
 Hosting providers, reverse proxies, custom logging, Telegram, and LLM providers can have their own storage and retention policies. This application cannot erase their copies or guarantee their retention periods.
+
+## Tutorial site
+
+The [tutorial](https://doctorlai.github.io/llm-telegram-bot/) is a static page on GitHub Pages, separate from the bot. GitHub handles requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The page also loads two Google services, which receive your IP address, browser details, and the page address:
+
+- **Google Analytics** uses cookies to count visits. Opt out with the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+- **Google AdSense** shows ads. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Google's advertising cookies enable it and its partners to serve ads based on those visits. Opt out of personalized advertising in [Google Ads Settings](https://adssettings.google.com/), or opt out of some third-party vendors' use of these cookies at [www.aboutads.info](https://www.aboutads.info/choices/).
+
+See [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Your choices
 

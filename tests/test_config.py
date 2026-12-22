@@ -107,6 +107,7 @@ def test_expanded_system_prompt_preserves_template_examples(config_path, config_
         (("llms", "providers", "grok", "api_url"), "https://", "HTTP"),
         (("llms", "providers", "grok", "api_key"), None, "must be set"),
         (("llms", "providers", "openai", "api_key"), 0, "api_key"),
+        (("llms", "providers", "openai", "reasoning_effort"), 0, "reasoning_effort"),
     ],
 )
 def test_invalid_configuration(config_path, config_data, path, value, error):

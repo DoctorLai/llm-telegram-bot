@@ -22,6 +22,7 @@ def test_workflow_permission_boundaries_and_action_pins():
     ci = load_workflow("ci.yml")
     assert ci["permissions"] == {"contents": "read"}
     assert "pull_request_target" not in ci["on"]
+    assert ci["jobs"]["pages"]["if"] == "github.ref == 'refs/heads/main'"
     badges = load_workflow("badges.yml")
     assert "pull_request" not in badges["on"]
     assert badges["jobs"]["update"]["if"] == "github.ref == 'refs/heads/main'"
@@ -42,7 +43,13 @@ def test_workflow_permission_boundaries_and_action_pins():
 
 def test_ci_runs_quality_gate_and_builds_the_zip_and_container():
     ci = load_workflow("ci.yml")
-    assert ci["jobs"]["test"]["strategy"]["matrix"]["python"] == ["3.11", "3.12", "3.13", "3.14"]
+    assert ci["jobs"]["test"]["strategy"]["matrix"]["python"] == [
+        "3.11",
+        "3.12",
+        "3.13",
+        "3.14",
+        "3.15",
+    ]
     assert any(step.get("run") == "npm run check:python" for step in ci["jobs"]["test"]["steps"])
     assert any(step.get("run") == "npm run build" for step in ci["jobs"]["build"]["steps"])
     scripts = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["scripts"]

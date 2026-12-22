@@ -22,9 +22,24 @@ def transport(monkeypatch):
     return install
 
 
-@pytest.mark.parametrize("name", ["grok", "openai"])
-async def test_chat_completion_request(name, settings, transport):
-    provider = settings.providers[name]
+@pytest.mark.parametrize(
+    ("name", "changes", "parameters"),
+    [
+        ("grok", {}, {"temperature": 0.7, "max_tokens": 1500}),
+        (
+            "openai",
+            {},
+            {"reasoning_effort": "none", "temperature": 0.7, "max_completion_tokens": 1500},
+        ),
+        (
+            "openai",
+            {"reasoning_effort": "low"},
+            {"reasoning_effort": "low", "max_completion_tokens": 1500},
+        ),
+    ],
+)
+async def test_chat_completion_request(name, changes, parameters, settings, transport):
+    provider = replace(settings.providers[name], **changes)
     requests = []
 
     def respond(request):
@@ -46,8 +61,7 @@ async def test_chat_completion_request(name, settings, transport):
             {"role": "user", "content": "A question?"},
         ],
         "stream": False,
-        "temperature": provider.temperature,
-        "max_tokens": provider.max_tokens,
+        **parameters,
     }
 
 

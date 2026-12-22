@@ -21,7 +21,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes, ExtBot, JobQ
 
 from localization import translate
 
-VERSION = "2026-11-11"
+VERSION = "2026-12-22"
 CONFIG_PATH = Path(__file__).with_name("config.yaml")
 MESSAGE_LIMIT = 4096
 logger = logging.getLogger(__name__)
@@ -35,6 +35,7 @@ class Provider:
     role: str
     temperature: float
     max_tokens: int
+    reasoning_effort: str | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +113,7 @@ def load_config(path: Path = CONFIG_PATH) -> Settings:
         max_tokens = provider.get("max_tokens")
         if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens < 1:
             raise ValueError(f"{name}.max_tokens must be a positive integer.")
+        effort = provider.get("reasoning_effort")
         providers[name] = Provider(
             api_url=url,
             api_key=key,
@@ -119,6 +121,7 @@ def load_config(path: Path = CONFIG_PATH) -> Settings:
             role=_text(provider.get("role"), f"{name}.role"),
             temperature=_number(provider.get("temperature"), f"{name}.temperature", 0, 2),
             max_tokens=max_tokens,
+            reasoning_effort=None if effort is None else _text(effort, f"{name}.reasoning_effort"),
         )
     if default not in providers:
         raise ValueError("llms.default_model must name a configured provider.")
@@ -136,16 +139,22 @@ async def get_response(provider: Provider, prompt: str, timeout: float) -> str:
     if not provider.api_key:
         logger.warning("Requested provider has no API key configured.")
         raise ProviderError("Provider is not configured.")
-    payload = {
+    payload: dict[str, object] = {
         "model": provider.model,
         "messages": [
             {"role": "system", "content": provider.role},
             {"role": "user", "content": prompt},
         ],
         "stream": False,
-        "temperature": provider.temperature,
-        "max_tokens": provider.max_tokens,
     }
+    if provider.reasoning_effort is None:
+        payload["max_tokens"] = provider.max_tokens
+    else:
+        payload["reasoning_effort"] = provider.reasoning_effort
+        payload["max_completion_tokens"] = provider.max_tokens
+    # OpenAI models reject temperature while reasoning.
+    if provider.reasoning_effort in (None, "none"):
+        payload["temperature"] = provider.temperature
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             response = await client.post(
