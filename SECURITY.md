@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes target the current code on `main`. Older commits and deployed public bots are not maintained as separate release lines. Python 3.11+ is required; CI covers Python 3.11 through 3.14.
+Security fixes target the current code on `main`. Older commits and deployed public bots are not maintained as separate release lines. Python 3.11+ is required; CI covers Python 3.11 through 3.15.
 
 ## Reporting a vulnerability
 

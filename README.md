@@ -186,7 +186,7 @@ On Windows, create the environment with `py -3 -m venv .venv` and install with `
 | `npm run config:check` | Validate local bot configuration without network calls |
 | `npm start` | Run the bot |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for native Python commands, translation checks, and GitHub permissions. CI tests Python 3.11, 3.12, 3.13, and 3.14. Coverage remains a local/CI pass-fail gate: at least 80% for each measured metric. There are no coverage uploads, PR coverage comments, or README coverage badges.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for native Python commands, translation checks, and GitHub permissions. CI tests Python 3.11, 3.12, 3.13, 3.14, and 3.15. Coverage remains a local/CI pass-fail gate: at least 80% for each measured metric. There are no coverage uploads, PR coverage comments, or README coverage badges.
 
 The dynamic Python-percentage badge is generated from GitHub language byte counts and committed only to the `badges` branch. It becomes available after the first successful Badges workflow on `main`; no automated commit is made to protected `main`. The top-language badge describes source code, not human translations.
 

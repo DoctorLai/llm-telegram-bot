@@ -7,6 +7,10 @@ updates:
     groups:
       python-dependencies:
         patterns: ["*"]
+    ignore:
+      # python-telegram-bot 22.8 requires httpx<0.29.
+      - dependency-name: httpx
+        versions: [">=0.29"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
