@@ -70,7 +70,7 @@ async def test_http_errors_do_not_expose_secrets(status, settings, transport, ca
     transport(lambda request: httpx.Response(status, text="private provider details"))
     with pytest.raises(bot.ProviderError, match="request failed"):
         await bot.get_response(settings.providers["grok"], "private prompt", 30)
-    assert "HTTPStatusError" in caplog.text
+    assert f"HTTPStatusError {status}" in caplog.text
     for private in ["private provider details", "private prompt", "test-grok-key"]:
         assert private not in caplog.text
 

@@ -41,5 +41,5 @@ def telegram_update():
     )
     message.set_bot(telegram_bot)
     update = Update(update_id=1, message=message)
-    context = SimpleNamespace(args=["What", "is", "AI?"], error=None)
+    context = SimpleNamespace(error=None)
     return update, context, telegram_bot

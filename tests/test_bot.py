@@ -26,17 +26,20 @@ def test_message_splitting_preserves_unicode_and_telegram_limit(text):
 
 
 @pytest.mark.parametrize(
-    ("args", "provider", "prompt"),
+    ("text", "provider", "prompt"),
     [
-        (["What", "is", "AI?"], "grok", "What is AI?"),
-        (["openai", "Hello"], "openai", "Hello"),
-        (["OpenAI", "Hello"], "openai", "Hello"),
-        (["unknown", "question"], "grok", "unknown question"),
+        ("/ask What is AI?", "grok", "What is AI?"),
+        ("/ask openai Hello", "openai", "Hello"),
+        ("/ask OpenAI Hello", "openai", "Hello"),
+        ("/ask unknown question", "grok", "unknown question"),
+        ("/ask Explain:\nif x:\n    y()", "grok", "Explain:\nif x:\n    y()"),
+        ("/ask@a_bot openai\nif x:\n    y()\n", "openai", "if x:\n    y()"),
     ],
 )
-async def test_ask_routes_prompts(args, provider, prompt, settings, telegram_update, monkeypatch):
+async def test_ask_routes_prompts(text, provider, prompt, settings, telegram_update, monkeypatch):
     update, context, telegram_bot = telegram_update
-    context.args = args
+    with update.message._unfrozen():
+        update.message.text = text
     request = AsyncMock(return_value="Answer")
     monkeypatch.setattr(bot, "get_response", request)
     assistant = bot.TelegramAssistant(settings)
@@ -62,12 +65,13 @@ async def test_typing_indicator_failure_does_not_abort_question(
     assert "private request details" not in caplog.text
 
 
-@pytest.mark.parametrize("args", [None, [], ["openai"], [" "], ["grok", " "]])
+@pytest.mark.parametrize("text", ["/ask", "/ask \n", "/ask openai", "/ask grok \n"])
 async def test_empty_prompts_do_not_consume_rate_limit(
-    args, settings, telegram_update, monkeypatch
+    text, settings, telegram_update, monkeypatch
 ):
     update, context, telegram_bot = telegram_update
-    context.args = args
+    with update.message._unfrozen():
+        update.message.text = text
     request = AsyncMock()
     monkeypatch.setattr(bot, "get_response", request)
     assistant = bot.TelegramAssistant(settings)
@@ -140,7 +144,7 @@ async def test_ask_skips_whitespace_only_response_chunks(
 
 @pytest.mark.parametrize("command", ["start", "help", "ping", "version", "ask", "providers"])
 async def test_updates_without_messages(settings, command):
-    await getattr(bot.TelegramAssistant(settings), command)(Update(1), SimpleNamespace(args=[]))
+    await getattr(bot.TelegramAssistant(settings), command)(Update(1), SimpleNamespace())
 
 
 async def test_ask_without_a_user(settings, telegram_update):

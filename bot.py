@@ -21,7 +21,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes, ExtBot, JobQ
 
 from localization import translate
 
-VERSION = "2026-12-22"
+VERSION = "2026-12-23"
 CONFIG_PATH = Path(__file__).with_name("config.yaml")
 MESSAGE_LIMIT = 4096
 logger = logging.getLogger(__name__)
@@ -169,7 +169,10 @@ async def get_response(provider: Provider, prompt: str, timeout: float) -> str:
             return content
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as error:
         # Exception messages can contain credentials, URLs, or provider response bodies.
-        logger.warning("Provider request failed (%s).", type(error).__name__)
+        reason = type(error).__name__
+        if isinstance(error, httpx.HTTPStatusError):
+            reason += f" {error.response.status_code}"
+        logger.warning("Provider request failed (%s).", reason)
         raise ProviderError("Provider request failed.") from error
 
 
@@ -237,13 +240,15 @@ class TelegramAssistant:
         if not isinstance(message, Message) or user is None:
             logger.debug("Ignoring ask without a message or user.")
             return
-        args = context.args or []
-        model = args[0].lower() if args else ""
+        # context.args would drop the question's line breaks and indentation.
+        text = message.text or ""
+        words = text.split(maxsplit=2)
+        model = words[1].lower() if len(words) > 1 else ""
         if model in self.settings.providers:
-            prompt = " ".join(args[1:]).strip()
+            prompt = "".join(words[2:]).strip()
         else:
             model = self.settings.default_model
-            prompt = " ".join(args).strip()
+            prompt = "".join(text.split(maxsplit=1)[1:]).strip()
         if not prompt:
             await self._reply(update, "empty_prompt")
             return
