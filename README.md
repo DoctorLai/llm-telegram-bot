@@ -4,21 +4,27 @@
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776ab)](https://www.python.org/downloads/)
 [![Privacy](https://img.shields.io/badge/privacy-data%20flow-blue)](PRIVACY.md)
 [![Security policy](https://img.shields.io/badge/security-policy-blue)](SECURITY.md)
-[![Last commit](https://img.shields.io/github/last-commit/doctorlai/llm-telegram-bot/main)](https://github.com/doctorlai/llm-telegram-bot/commits/main)
 [![License](https://img.shields.io/github/license/doctorlai/llm-telegram-bot)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/stargazers)
 [![Code style: Ruff](https://img.shields.io/badge/code%20style-Ruff-d7ff64)](https://docs.astral.sh/ruff/)
-[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/graphs/commit-activity)
-[![Watchers](https://img.shields.io/github/watchers/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/watchers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
-[![Python percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fllm-telegram-bot%2Fbadges%2Fpython.json)](https://github.com/doctorlai/llm-telegram-bot/tree/badges)
-[![Repository size](https://img.shields.io/github/repo-size/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
-[![Top code language](https://img.shields.io/github/languages/top/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
 [![Bot locales](https://img.shields.io/badge/bot%20locales-25-blue)](lang/README.md)
-[![Open PRs](https://img.shields.io/github/issues-pr/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/pulls)
+[![Node.js for development](https://img.shields.io/badge/node%20%28dev%29-%3E%3D22-339933)](https://nodejs.org/)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last commit](https://img.shields.io/github/last-commit/doctorlai/llm-telegram-bot/main)](https://github.com/doctorlai/llm-telegram-bot/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/graphs/commit-activity)
+[![Stars](https://img.shields.io/github/stars/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
+[![Watchers](https://img.shields.io/github/watchers/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
 [![Forks](https://img.shields.io/github/forks/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/issues)
-[![Node.js for development](https://img.shields.io/badge/node%20%28dev%29-%3E%3D22-339933)](https://nodejs.org/)
+[![Open PRs](https://img.shields.io/github/issues-pr/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot/pulls)
+[![Repository size](https://img.shields.io/github/repo-size/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
+[![Top code language](https://img.shields.io/github/languages/top/doctorlai/llm-telegram-bot)](https://github.com/doctorlai/llm-telegram-bot)
+[![Python percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fllm-telegram-bot%2Fbadges%2Fpython.json)](https://github.com/doctorlai/llm-telegram-bot/tree/badges)
+
+</details>
 
 A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-12-22.**
 
