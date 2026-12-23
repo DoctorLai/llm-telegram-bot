@@ -26,7 +26,7 @@
 
 </details>
 
-A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-12-22.**
+A self-hosted Python bot that answers Telegram questions using Grok, OpenAI, or another OpenAI-compatible chat-completions endpoint. **Version: 2026-12-23.**
 
 [Tutorial](https://doctorlai.github.io/llm-telegram-bot/) · [Quick start](#quick-start) · [Commands](#commands) · [Configuration](#configuration) · [Build and distribute](#build-and-distribute) · [Development](#development) · [Ask DeepWiki](https://deepwiki.com/doctorlai/llm-telegram-bot)
 
@@ -138,14 +138,14 @@ npm run build       # source ZIP + SHA-256 checksum + Docker image
 npm run build:zip   # source ZIP + checksum only; no Docker required
 ```
 
-Outputs are `dist/llm-telegram-bot-2026-12-22.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
+Outputs are `dist/llm-telegram-bot-2026-12-23.zip`, its `.zip.sha256` checksum, and the Docker image `llm-telegram-bot:local`. The [CI build](.github/workflows/ci.yml) makes the ZIP and checksum available as downloadable artifacts; it does not upload coverage reports.
 
 The archive includes runtime code, all translations, configuration templates, docs, and development tools/tests. Files are allowlisted; `.env`, Git metadata, virtual environments, caches, and coverage output are excluded. The build rejects symlinks and literal credentials in `config.yaml`. Review source files before distributing them: this is not a general-purpose secret scanner.
 
 Extract the ZIP into a new directory, then follow Quick start from the virtual-environment step instead of cloning. Python dependencies are not bundled. On Linux, verify the downloaded files with:
 
 ```bash
-sha256sum --check llm-telegram-bot-2026-12-22.zip.sha256
+sha256sum --check llm-telegram-bot-2026-12-23.zip.sha256
 ```
 
 ## Docker

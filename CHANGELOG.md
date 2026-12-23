@@ -2,6 +2,16 @@
 
 Application versions use UTC dates (`YYYY-MM-DD`). There is no npm or PyPI release process; the npm manifest provides development shortcuts only.
 
+## 2026-12-23
+
+### Added
+
+- Logs of failed provider requests include the HTTP status, so a rejected key and a retired model no longer look the same.
+
+### Fixed
+
+- `/ask` keeps the line breaks and indentation of a question. Code, YAML, and lists previously reached the provider as a single line.
+
 ## 2026-12-22
 
 ### Added
