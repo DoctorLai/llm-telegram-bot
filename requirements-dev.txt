@@ -1,8 +1,8 @@
 -r requirements.txt
-coverage==7.18.0
+coverage==7.18.1
 mypy==2.5.0
 pytest==9.2.0
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
 ruff==0.17.8
-types-PyYAML==6.0.12.20261217
+types-PyYAML==6.0.12.20261226
